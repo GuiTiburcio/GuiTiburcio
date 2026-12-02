@@ -1,8 +1,8 @@
-<img src="arte/caixa.svg" width="100%" alt="Gui Tiburcio, futuro engenheiro de computação. Uma caixa de pizza com cinco sabores marcados a caneta: Pizza, Roots, Graveto, Site de agência e Prospecção. Cada um aparece como uma fatia na cor do projeto." />
+<img src="arte/capa.svg" width="100%" alt="Gui Tiburcio, futuro engenheiro de computação. Desenho de um blazer aberto, com a gravata frouxa, trilhas de circuito bordadas nela e um fone no pescoço. No blazer, um broche para cada projeto: Pizza, Roots, Graveto, Site de agência e Prospecção." />
 
 Moro em Cuiabá, trabalho na Mundel Tecnologia e gosto de arrancar sorrisos de quem está por perto. No código, faço programas para Windows em C# e .NET, e sites e sistemas em HTML, CSS e JavaScript.
 
-## Os sabores
+## Uma gravata para cada projeto
 
 <a href="https://github.com/GuiTiburcio/Pizza"><img src="arte/pizza.svg" width="100%" alt="Pizza: conversor de arquivos para Windows. Segure Ctrl, arraste e solte no formato. Código aberto, em prévia." /></a>
 
@@ -24,7 +24,7 @@ Apresenta os serviços, o time e os planos da agência. Feito em HTML, CSS e Jav
 
 Reúne o funil de empresas, os próximos passos de cada contato e a agenda de eventos da região.
 
-## Saindo do forno
+## O dia a dia no código
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GuiTiburcio/GuiTiburcio/output/cobrinha-escuro.svg" />
