@@ -26,12 +26,12 @@ Atuo na interseção entre infraestrutura e desenvolvimento: diagnóstico, conec
 | :--- | :--- |
 | **Redes e conectividade** | MikroTik RouterOS, Ubiquiti UniFi, VLAN, VPN, telefonia, segmentação de redes, firewall e failover recursivo. |
 | **Infraestrutura e sistemas** | Windows, Linux, Proxmox e Active Directory; diagnóstico, virtualização, implantação e automação com PowerShell. |
-| **Desenvolvimento desktop** | C#, .NET 10, NativeAOT e APIs do Windows; interfaces nativas, processamento local, IPC e conversão de arquivos. |
+| **Desenvolvimento desktop** | C#, .NET 10, NativeAOT, Win32 e Direct2D; interfaces nativas, IPC, processamento local e integração com C++ no Pizza. |
 | **Desenvolvimento web** | HTML, CSS, JavaScript, TypeScript, React, Vite, Next.js, NestJS e GSAP; interfaces responsivas e PWA. |
 | **Dados e serviços** | SQL, PostgreSQL e Supabase; modelagem de dados, autenticação, políticas de acesso (RLS) e integração com serviços web. |
 | **Engenharia de software** | Git, GitHub, GitHub Actions e CodeQL; versionamento, worktrees, testes automatizados, documentação técnica, ADRs e revisão de código. |
 
-**Segurança em desenvolvimento:** isolamento de processos, preservação de dados, análise de dependências e práticas de menor privilégio no contexto dos projetos.
+**Segurança aplicada aos projetos:** isolamento de processos, preservação de dados, análise de dependências e práticas de menor privilégio no contexto dos projetos.
 
 **Em estudo:** Wazuh e TryHackMe — monitoramento de segurança e aprofundamento em cibersegurança.
 
@@ -49,9 +49,7 @@ Os demais projetos são apresentados como portfólio; seus códigos não estão 
 
 ## Ferramentas e fluxo de trabalho
 
-**Desenvolvimento e operação:** VS Code · Git · GitHub · PowerShell · npm
-
-**Documentação e qualidade:** Markdown · ADRs · GitHub Actions · CodeQL · testes automatizados
+**Ambiente de trabalho:** VS Code · terminal PowerShell · npm · Obsidian · Markdown
 
 **Engenharia assistida por IA:** Codex · Claude Code · Gemini CLI · Antigravity
 
