@@ -2,8 +2,8 @@
 
 Uso, no Windows com PowerShell 7:  python arte/gerar.py
 Os textos viram traço para aparecerem iguais em qualquer computador.
-Para mudar o conteúdo, edite BIO, CAMADAS, PROJETOS e FIM e rode de novo.
-As visitas, as assinaturas e os números do Pizza entram depois, por atualizar.py.
+Para mudar o conteúdo, edite QUEM, BIO, CAMADAS, PROJETOS e FIM e rode de novo.
+As visitas, o log de acessos e os números do Pizza entram depois, por atualizar.py.
 """
 import json
 import math
@@ -17,9 +17,10 @@ FORTE, LEVE = "Segoe UI Variable Display Semib", "Segoe UI Variable Text"
 TEMAS = {"escuro": dict(tinta="#F0F6FC", apoio="#9DA7B3", fio="#F0883E", branco="#FFF1E5", fundo="#0D1117", placa="#161B22", borda="#3D444D"),
          "claro": dict(tinta="#1F2328", apoio="#59636E", fio="#C4560B", branco="#FFFFFF", fundo="#FFFFFF", placa="#F6F8FA", borda="#D1D9E0")}
 
-BIO = ["Sou o Gui, de Cuiabá. Trabalho com suporte e infraestrutura",
-       "na Mundel Tecnologia e programo o que falta no caminho.",
-       "Gosto de arrancar sorrisos de quem está por perto."]
+QUEM = "Do outro lado do cabo"
+BIO = ["Tem o Gui, de Cuiabá. Caiu a internet? É comigo, lá na",
+       "Mundel Tecnologia. Faltou um programa? Eu faço.",
+       "E se você der risada no meio do chamado, melhor ainda."]
 
 CAMADAS = [
     ("Rede", ["MikroTik, UniFi, VLAN, WireGuard,", "firewall, failover e telefonia IP"]),
@@ -55,7 +56,13 @@ $res = foreach ($t in $itens) {
   $g = [Drawing.Drawing2D.GraphicsPath]::new()
   $g.AddString($t.texto, $f, 0, [float]$t.corpo, [Drawing.PointF]::new(0, -$alt), $fmt)
   $b = $g.GetBounds()
-  $dx = switch ($t.ancora) { 'fim' { $t.x - $b.X - $b.Width } 'meio' { $t.x - $b.X - $b.Width / 2 } default { $t.x - $b.X } }
+  if ($t.ancora -eq 'letra') {
+    # posição da letra dentro da frase: o fim dela é o fim do trecho que termina nela
+    $q = [Drawing.Drawing2D.GraphicsPath]::new()
+    $q.AddString($t.trecho, $f, 0, [float]$t.corpo, [Drawing.PointF]::new(0, -$alt), $fmt)
+    $r = $q.GetBounds()
+  }
+  $dx = switch ($t.ancora) { 'letra' { $t.x + $r.Width - $b.X - $b.Width } 'fim' { $t.x - $b.X - $b.Width } 'meio' { $t.x - $b.X - $b.Width / 2 } default { $t.x - $b.X } }
   $p = $g.PathPoints; $k = $g.PathTypes; $sb = [Text.StringBuilder]::new()
   $n = { param($q) ($q.X + $dx).ToString('0.#', $ic) + ' ' + ($q.Y + $t.y).ToString('0.#', $ic) }
   for ($i = 0; $i -lt $p.Length; $i++) {
@@ -73,8 +80,8 @@ ConvertTo-Json @($res) -Compress | Set-Content $saida -Encoding utf8
 _textos = []
 
 
-def texto(t, x, y, corpo, cor, fonte=LEVE, ancora="inicio"):
-    _textos.append(dict(texto=t, x=x, y=y, corpo=corpo, fonte=fonte, ancora=ancora))
+def texto(t, x, y, corpo, cor, fonte=LEVE, ancora="inicio", trecho=""):
+    _textos.append(dict(texto=t, x=x, y=y, corpo=corpo, fonte=fonte, ancora=ancora, trecho=trecho))
     return f'<path fill="{cor}" d="@@{len(_textos) - 1}@@"/>'
 
 
@@ -138,8 +145,8 @@ CSS = ("@keyframes p{0%{stroke-dashoffset:4;opacity:1}99%{opacity:1}to{stroke-da
        ".a{transform-box:fill-box;transform-origin:center;animation:a .5s ease-out backwards}"
        "@keyframes c{from{opacity:.9;transform:scale(.2)}to{opacity:0;transform:scale(1)}}"
        ".c{transform-box:fill-box;transform-origin:center;opacity:0;animation:c .9s ease-out 5.1s 2}"
-       "@keyframes v{from{transform:scaleY(1)}to{transform:scaleY(0)}}@keyframes w{from{transform:scaleY(0)}to{transform:scaleY(1)}}"
-       ".v{transform:scaleY(0);animation:v .1s ease-in backwards}.w{animation:w .1s ease-out backwards}"
+       "@keyframes s{from{transform:translateY(450px);animation-timing-function:cubic-bezier(.3,.6,.25,1)}14%,to{transform:none}}"
+       ".s{animation:s 7s 3 backwards}"
        "@media(prefers-reduced-motion:reduce){*{animation:none!important}}")
 
 
@@ -147,31 +154,16 @@ def svg(h, rotulo, corpo):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {L} {h}" role="img" aria-label="{rotulo}"><style>{CSS}</style>{corpo}</svg>'
 
 
-def letreiro(palavra, x, meio, t, largura=104, altura=152, corpo=122):
-    """Placas que viram em contagem regressiva no alfabeto até parar na letra certa."""
-    cw, m = largura - 8, altura / 2
-    defs, usadas, placas = "", set(), ""
-    for i, alvo in enumerate(palavra):
-        seq = [alvo] + [chr(c) for c in range(min(ord(alvo) + 6 + i, ord("z")), ord(alvo) - 1, -1)]
-        cx = x + i * largura + cw / 2
-        for c in seq:
-            if c not in usadas:
-                usadas.add(c)
-                defs += f'<g id="l-{c}">{texto(c, 0, 38, corpo, t["tinta"], FORTE, "meio")}</g>'
-        quando = lambda k: .5 + i * .12 + k * .2
-
-        def meia(c, lado, classe="", atraso=0.0):
-            y, raio = (-m, f"M{-cw / 2} 0V{-m + 12}q0-12 12-12h{cw - 24}q12 0 12 12V0z") if lado == "t" else (0, f"M{-cw / 2} 0V{m - 12}q0 12 12 12h{cw - 24}q12 0 12-12V0z")
-            anim = f' class="{classe}" style="animation-delay:{atraso:.2f}s"' if classe else ""
-            return (f'<g{anim}><path d="{raio}" fill="{t["placa"]}" stroke="{t["borda"]}" stroke-width="2"/>'
-                    f'<g clip-path="url(#m-{lado})"><use href="#l-{c}"/></g></g>')
-        # de baixo para cima: metades de cima (a final no fundo), depois as de baixo (a final na frente)
-        cima = meia(seq[-1], "t") + "".join(meia(seq[k], "t", "v", quando(k)) for k in range(len(seq) - 2, -1, -1))
-        baixo = meia(seq[0], "b") + "".join(meia(seq[k], "b", "w", quando(k - 1) + .1) for k in range(1, len(seq)))
-        placas += f'<g transform="translate({cx} {meio})">{cima}{baixo}<path d="M{-cw / 2} 0H{cw / 2}" stroke="{t["fundo"]}" stroke-width="4"/></g>'
-    cortes = (f'<clipPath id="m-t"><rect x="{-cw / 2}" y="{-m}" width="{cw}" height="{m}"/></clipPath>'
-              f'<clipPath id="m-b"><rect x="{-cw / 2}" y="0" width="{cw}" height="{m}"/></clipPath>')
-    return f"<defs>{defs}{cortes}</defs>{placas}"
+def embaralhar(antes, palavra, x, y, corpo, t):
+    """Cada letra corre num trilho vertical: passam duas cópias na cor do fio e a letra pousa."""
+    passo, meio, letras = 150, math.ceil(len(palavra) / 2), ""
+    for i, c in enumerate(palavra):
+        traco = texto(c, x, y, corpo, "currentColor", FORTE, "letra", antes + palavra[:i + 1])
+        atraso = .5 + (i // 2 if i % 2 else meio * .55 + i / 2) * .07
+        copias = "".join(f'<use href="#s{i}" y="{-passo * k}" color="{t["tinta"] if k == 3 else t["fio"]}"/>' for k in (1, 2, 3))
+        letras += f'<g class="s" style="animation-delay:{atraso:.2f}s"><g id="s{i}">{traco}</g>{copias}</g>'
+    return (f'<clipPath id="trilho"><rect x="0" y="{y - 112}" width="{L}" height="{passo}"/></clipPath>'
+            f'<g clip-path="url(#trilho)" color="{t["tinta"]}">{letras}</g>')
 
 
 def barra(linguagens, x, y, largura, t):
@@ -196,7 +188,7 @@ def no(y, t, atraso):
 def caminho(t):
     y, partes, nos = 418, [], []
     nos.append((y - 14, 0))
-    partes.append(texto("Hello, World", 150, y, 42, t["tinta"], FORTE))
+    partes.append(texto(QUEM, 150, y, 42, t["tinta"], FORTE))
     for i, frase in enumerate(BIO):
         partes.append(texto(frase, 150, y + 50 + i * 42, 31, t["apoio"]))
     y += 218
@@ -224,23 +216,23 @@ def caminho(t):
                 f'<path stroke="{t["fio"]}" stroke-width="3" d="{pinos}"/><path d="M{X - 12} 78v-24h24v24"/></g>')
     pulso = f'<path class="p" style="--d:{tempo}s;--i:.2s" pathLength="100" d="M{X} {topo}V{h}" fill="none" stroke="{t["tinta"]}" stroke-width="9" stroke-linecap="round"/>'
     titulo = (texto("Do cabo", 144, 116, 138, t["tinta"], FORTE) + texto("ao", 144, 254, 138, t["tinta"], FORTE)
-              + letreiro("clique", 338, 216, t) + texto("Problema que se repete vira programa.", 150, 340, 37, t["apoio"]))
-    rotulo = ("Do cabo ao clique. Problema que se repete vira programa. Hello, World. " + " ".join(BIO) + " "
+              + embaralhar("ao ", "clique", 144, 254, 138, t) + texto("Problema que se repete vira programa.", 150, 340, 37, t["apoio"]))
+    rotulo = ("Do cabo ao clique. Problema que se repete vira programa. " + QUEM + ": " + " ".join(BIO) + " "
               + " ".join(f"{n}: {' '.join(i)}." for n, i in CAMADAS) + " " + " ".join(f"{n}, {s}: {q}" for n, q, s, _ in PROJETOS))
     return h, svg(h, rotulo, desenho + conector + titulo + "".join(partes) + pulso)
 
 
 def acesso(t, h0):
-    """Contador de visitas e livro de visitas. Os dados entram entre os marcadores, por atualizar.py."""
+    """Contador de visitas e log de acessos. Os dados entram entre os marcadores, por atualizar.py."""
     h = 10 * PASSO
     centro = [(X, s) for s in range(0, h + 1, 4)]
     corpo = (trancado(centro, t, fase=h0) + no(46, t, 3.8) + no(196, t, 3.9)
              + texto("Visitas", 150, 60, 42, t["tinta"], FORTE) + texto("a este perfil", 150, 98, 28, t["apoio"])
              + "<!--visitas--><!--/visitas-->"
-             + texto("Livro de", 150, 210, 42, t["tinta"], FORTE) + texto("visitas", 150, 256, 42, t["tinta"], FORTE)
-             + texto("Clique para assinar", 150, 302, 25, t["fio"])
-             + "<!--assinaturas--><!--/assinaturas-->")
-    return h, svg(h, "Contador de visitas e livro de visitas. Clique para assinar.", corpo)
+             + texto("Log de", 150, 210, 42, t["tinta"], FORTE) + texto("acessos", 150, 256, 42, t["tinta"], FORTE)
+             + texto("Registrar acesso", 150, 302, 25, t["fio"])
+             + "<!--acessos--><!--/acessos-->")
+    return h, svg(h, "Contador de visitas e log de acessos. Clique para registrar o seu.", corpo)
 
 
 def clique(t, h0):

@@ -1,8 +1,8 @@
-"""Preenche os desenhos com visitas, assinaturas e números do Pizza.
+"""Preenche os desenhos com visitas, acessos registrados e números do Pizza.
 
 Uso (roda sozinho no GitHub Actions):  python arte/atualizar.py <pasta de saída>
-Só usa a biblioteca padrão do Python. As assinaturas são as issues com o título
-"Livro de visitas"; apagar a issue tira a assinatura. Do visitante entram só o
+Só usa a biblioteca padrão do Python. Os registros são as issues com o título
+"Log de acessos"; apagar a issue tira o registro. Do visitante entram só o
 nome de usuário e a data, nunca o texto que ele escreveu.
 """
 import json
@@ -16,10 +16,10 @@ from pathlib import Path
 from gerar import MONO, TEMAS
 
 PASTA = Path(__file__).resolve().parent
-PERFIL, PIZZA, TITULO = "GuiTiburcio/GuiTiburcio", "GuiTiburcio/Pizza", "livro de visitas"
+PERFIL, PIZZA, TITULO = "GuiTiburcio/GuiTiburcio", "GuiTiburcio/Pizza", "log de acessos"
 CONTADOR = "https://komarev.com/ghpvc/?username=GuiTiburcio"
 CUIABA = timezone(timedelta(hours=-4))
-VAZIO = {"visitas": 0, "assinaturas": [], "pizza": {"commits": 0, "prs": 0, "downloads": 0}}
+VAZIO = {"visitas": 0, "acessos": [], "pizza": {"commits": 0, "prs": 0, "downloads": 0}}
 
 
 # --- dados ----------------------------------------------------------------
@@ -49,8 +49,8 @@ def visitas():
         return int(re.findall(r">([\d.,]+)</text>", r.read().decode())[-1].replace(",", "").replace(".", ""))
 
 
-def livro():
-    """Assinaturas (a mais nova primeiro) e as issues ainda abertas."""
+def registros():
+    """Acessos registrados (o mais novo primeiro) e as issues ainda abertas."""
     vistos, lista, abertas = set(), [], []
     for i in paginas(f"repos/{PERFIL}/issues?state=all&sort=created&direction=asc"):
         u = i.get("user") or {}
@@ -87,9 +87,9 @@ def contador(n, t):
     return partes
 
 
-def assinaturas(lista, t):
+def acessos(lista, t):
     if not lista:
-        return mono("Nenhuma assinatura ainda.", 400, 208, 27, t["apoio"]) + mono("A primeira pode ser a sua.", 400, 248, 27, t["apoio"])
+        return mono("Nenhum registro ainda.", 400, 208, 27, t["apoio"]) + mono("O primeiro pode ser o seu.", 400, 248, 27, t["apoio"])
     partes = ""
     for i, (login, data) in enumerate(lista[:3]):
         dia = datetime.fromisoformat(data.replace("Z", "+00:00")).astimezone(CUIABA).strftime("%d/%m/%y")
@@ -111,7 +111,7 @@ def escrever(saida, d):
     saida = Path(saida)
     saida.mkdir(parents=True, exist_ok=True)
     for tema, t in TEMAS.items():
-        for nome, marcas in (("acesso", {"visitas": contador(d["visitas"], t), "assinaturas": assinaturas(d["assinaturas"], t)}),
+        for nome, marcas in (("acesso", {"visitas": contador(d["visitas"], t), "acessos": acessos(d["acessos"], t)}),
                              ("clique", {"pizza": numeros(d["pizza"], t)})):
             svg = (PASTA / f"{nome}-{tema}.svg").read_text(encoding="utf-8")
             for marca, novo in marcas.items():
@@ -127,14 +127,14 @@ def main(saida):
         dados["visitas"] = max(visitas(), antes["visitas"])
     except Exception as e:  # serviço de terceiros: se cair, fica o último número
         print("contador indisponível:", e)
-    dados["assinaturas"], abertas = livro()
+    dados["acessos"], abertas = registros()
     dados["pizza"] = pizza()
     escrever(saida, dados)
     arquivo.write_text(json.dumps(dados, indent=1), encoding="utf-8", newline="\n")
-    print(json.dumps({**dados, "assinaturas": len(dados["assinaturas"])}))
+    print(json.dumps({**dados, "acessos": len(dados["acessos"])}))
     if os.environ.get("FECHAR") == "1":
         for n in abertas:
-            api(f"repos/{PERFIL}/issues/{n}/comments", "POST", {"body": "Assinatura registrada. Obrigado pela visita!"})
+            api(f"repos/{PERFIL}/issues/{n}/comments", "POST", {"body": "Acesso registrado. Obrigado pela visita!"})
             api(f"repos/{PERFIL}/issues/{n}", "PATCH", {"state": "closed"})
 
 

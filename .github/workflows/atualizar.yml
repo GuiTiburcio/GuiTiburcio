@@ -1,4 +1,4 @@
-name: Visitas, assinaturas e números
+name: Visitas, acessos e números
 
 on:
   schedule:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   atualizar:
     # o texto da issue nunca vai para o shell; o Python só lê o usuário e a data
-    if: github.event_name != 'issues' || github.event.action == 'deleted' || startsWith(github.event.issue.title, 'Livro de visitas')
+    if: github.event_name != 'issues' || github.event.action == 'deleted' || startsWith(github.event.issue.title, 'Log de acessos')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -42,5 +42,5 @@ jobs:
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "Atualiza visitas, assinaturas e números"
+          git commit -qm "Atualiza visitas, acessos e números"
           git push origin HEAD:output
