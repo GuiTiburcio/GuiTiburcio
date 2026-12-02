@@ -18,6 +18,7 @@ from gerar import MONO, TEMAS
 PASTA = Path(__file__).resolve().parent
 PERFIL, PIZZA, TITULO = "GuiTiburcio/GuiTiburcio", "GuiTiburcio/Pizza", "log de acessos"
 CONTADOR = "https://komarev.com/ghpvc/?username=GuiTiburcio"
+DESCONTO = 13  # visitas do próprio Gui e de testes, até 02/12/2026; aumente para descontar mais
 CUIABA = timezone(timedelta(hours=-4))
 VAZIO = {"visitas": 0, "acessos": [], "pizza": {"commits": 0, "prs": 0, "downloads": 0}}
 
@@ -112,7 +113,7 @@ def escrever(saida, d):
     saida = Path(saida)
     saida.mkdir(parents=True, exist_ok=True)
     for tema, t in TEMAS.items():
-        for nome, marcas in (("acesso", {"visitas": contador(d["visitas"], t), "acessos": acessos(d["acessos"], t)}),
+        for nome, marcas in (("acesso", {"visitas": contador(max(0, d["visitas"] - DESCONTO), t), "acessos": acessos(d["acessos"], t)}),
                              ("clique", {"pizza": numeros(d["pizza"], t)})):
             svg = (PASTA / f"{nome}-{tema}.svg").read_text(encoding="utf-8")
             for marca, novo in marcas.items():
