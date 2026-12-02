@@ -25,10 +25,12 @@ PROJETOS = [
          linhas=["Conversor de arquivos para Windows.", "Segure Ctrl, arraste e solte no formato."]),
     dict(id="roots", nome="Roots", cor="#476024", selo="Código fechado",
          linhas=["Mostra a saúde do computador e explica", "o que fazer, até para quem é leigo."]),
-    dict(id="escala", nome="Site da Escala", cor="#0A0A0A", selo="Código fechado",
-         linhas=["Página da Escala, agência de marketing,", "com animações feitas em GSAP."]),
+    dict(id="graveto", nome="Graveto", cor="#C4622D", selo="Protótipo, código fechado",
+         linhas=["Lista de presentes com Pix: cada convidado", "traz um graveto e o ninho fica pronto."]),
+    dict(id="agencia", nome="Site de agência", cor="#2B2440", selo="Em construção, código fechado",
+         linhas=["Página para uma agência de marketing,", "com animações feitas em GSAP."]),
     dict(id="prospeccao", nome="Prospecção", cor="#D9261C", selo="Código fechado",
-         linhas=["Sistema da Escala para acompanhar leads,", "mensagens prontas e eventos da região."]),
+         linhas=["Sistema para uma agência acompanhar leads,", "mensagens prontas e eventos da região."]),
 ]
 
 # --- texto em traço -------------------------------------------------------
@@ -126,50 +128,60 @@ def recheio(pid, cx, cy, t):
         return (f'<g transform="translate({cx:.1f} {cy:.1f}) scale({t / 30:.3f}) translate(-16 -16)">'
                 '<path d="M25,8 C18,0 3,7 3,18 C3,27 12,31 21,27 C26,24 29,18 27,13" fill="none" stroke="#E3CA91" stroke-width="1.7" stroke-linecap="round"/>'
                 '<path d="M9,24 C1,13 16,6 27,9 C22,12 25,22 13,23 L9,24 Z" fill="#D9E5A6"/></g>')
-    if pid == "escala":  # símbolo da Escala
-        return (f'<g transform="translate({cx:.1f} {cy:.1f}) scale({t / 460:.3f}) translate(-579 -548)">'
-                '<path d="M486 337V656H805Z" fill="#f33"/><path d="M419 403V721H738Z" fill="#fff"/><path d="M353 468V758H643Z" fill="#f33"/></g>')
+    if pid == "graveto":  # ninho de gravetos com um ovo
+        return (f'<g transform="translate({cx:.1f} {cy:.1f}) scale({t / 100:.3f})" stroke-linecap="round" fill="none">'
+                '<ellipse cx="0" cy="-12" rx="17" ry="23" fill="#fff"/>'
+                '<path d="M-46 2L40 12M46 0L-42 14M-38 22L36 26M38 16L-30 32M-22 38L26 36" stroke="#3B1D0E" stroke-width="9"/>'
+                '<path d="M-46 2L40 12M46 0L-42 14M-38 22L36 26M38 16L-30 32M-22 38L26 36" stroke="#F3D29B" stroke-width="5"/></g>')
+    if pid == "agencia":  # janela de navegador
+        return (f'<g transform="translate({cx:.1f} {cy:.1f}) scale({t / 100:.3f})">'
+                '<rect x="-46" y="-36" width="92" height="72" rx="8" fill="#fff"/>'
+                '<path d="M-46-18H46" stroke="#2B2440" stroke-width="5"/>'
+                '<g fill="#2B2440"><circle cx="-35" cy="-27" r="3.5"/><circle cx="-24" cy="-27" r="3.5"/><circle cx="-13" cy="-27" r="3.5"/>'
+                '<rect x="-34" y="-6" width="40" height="9" rx="2"/><rect x="-34" y="9" width="28" height="6" rx="2" opacity=".5"/>'
+                '<rect x="-34" y="20" width="20" height="8" rx="4"/><path d="M14 28V8h20v20Z" opacity=".5"/></g></g>')
     return (f'<g transform="translate({cx:.1f} {cy:.1f}) scale({t / 100:.3f})">'  # ponto no mapa
             '<path fill="#fff" fill-rule="evenodd" d="M0 50C-20 22-34 6-34-14a34 34 0 0 1 68 0C34 6 20 22 0 50ZM0-28a14 14 0 1 0 0 28 14 14 0 0 0 0-28Z"/></g>')
 
 
 # --- tampa da caixa -------------------------------------------------------
 def tampa():
-    w, h = 1000, 610
-    cx, cy, r = 745, 272, 212
+    w, h = 1000, 640
+    cx, cy, r = 750, 286, 208
     css = ["@keyframes risca{from{stroke-dashoffset:90}}",
            "@keyframes escreve{from{transform:scaleX(0)}}",
            ".v{stroke-dasharray:90;animation:risca .3s ease-out backwards}",
-           ".m{transform-origin:56px 0;animation:escreve 1s linear 3.3s backwards}"]
+           ".m{transform-origin:56px 0;animation:escreve 1s linear 4s backwards}"]
     sabores, fatias = [], []
     for i, p in enumerate(PROJETOS):
-        x, y = 58 + (i % 2) * 248, 396 + (i // 2) * 54
+        x, y = 58 + (i % 2) * 210, 390 + (i // 2) * 50
         t = .6 + i * .65
         sabores.append(f'<rect x="{x}" y="{y - 25}" width="28" height="28" rx="3" fill="{PAPEL}" stroke="{TINTA}" stroke-width="3"/>'
                        f'<path class="v" style="animation-delay:{t:.2f}s" d="M{x + 5} {y - 13}l9 11 22-33" fill="none" stroke="{CANETA}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
                        + texto(p["nome"], x + 42, y, 32, TINTA))
-        meio = -135 + i * 90
+        passo = 360 / len(PROJETOS)
+        meio = -90 - passo / 2 + i * passo
         gx, gy = polar(0, 0, 9, meio)
         fx, fy = polar(0, 0, 70, meio)
-        rx, ry = polar(cx, cy, 120, meio)
+        rx, ry = polar(cx, cy, 126, meio)
         css.append(f"@keyframes f{i}{{from{{opacity:0;transform:translate({fx:.0f}px,{fy:.0f}px)}}}}"
                    f".f{i}{{animation:f{i} .5s cubic-bezier(.2,.9,.3,1.15) {t + .25:.2f}s backwards}}")
         fatias.append(f'<g transform="translate({gx:.1f} {gy:.1f})"><g class="f{i}">'
-                      + fatia(cx, cy, r, meio - 45, meio + 45, p["cor"], 24)
-                      + recheio(p["id"], rx, ry, 92) + "</g></g>")
+                      + fatia(cx, cy, r, meio - passo / 2, meio + passo / 2, p["cor"], 24)
+                      + recheio(p["id"], rx, ry, 86) + "</g></g>")
     css.append("@media(prefers-reduced-motion:reduce){*{animation:none!important}}")
     nomes = ", ".join(p["nome"] for p in PROJETOS)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="Gui Tiburcio, futuro engenheiro de computação em Cuiabá. Caixa de pizza com quatro sabores marcados: {nomes}.">'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="Gui Tiburcio, futuro engenheiro de computação em Cuiabá. Caixa de pizza com cinco sabores marcados: {nomes}.">'
             f'<style>{"".join(css)}</style>{papelao(w, h, 7)}'
             f'<clipPath id="caixa"><rect x="4" y="4" width="{w - 8}" height="{h - 8}" rx="14"/></clipPath>'
-            f'<rect clip-path="url(#caixa)" y="536" width="{w}" height="80" fill="{MOLHO}"/>'
+            f'<rect clip-path="url(#caixa)" y="566" width="{w}" height="80" fill="{MOLHO}"/>'
             + texto("Gui", 54, 142, 160, MOLHO, NOME) + texto("Tiburcio", 54, 280, 160, MOLHO, NOME)
             + texto("Futuro engenheiro de computação", 57, 334, 33, TINTA)
             + "".join(sabores)
-            + f'<g class="m">{texto("Obs.: entregar com um sorriso", 58, 511, 38, CANETA, MAO)}</g>'
+            + f'<g class="m">{texto("Obs.: entregar com um sorriso", 58, 542, 38, CANETA, MAO)}</g>'
             + f'<circle cx="{cx}" cy="{cy}" r="{r + 24}" fill="{PAPEL}" stroke="{TINTA}" stroke-width="4"/>'
             + "".join(fatias)
-            + texto("Afinal, tudo acaba em pizza", w / 2, 583, 38, PAPEL, NOME, "meio") + "</svg>")
+            + texto("Afinal, tudo acaba em pizza", w / 2, 613, 38, PAPEL, NOME, "meio") + "</svg>")
 
 
 # --- lateral da caixa, uma por projeto ------------------------------------
