@@ -1,0 +1,46 @@
+name: Visitas, acessos e números
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["arte/**", ".github/workflows/atualizar.yml"]
+  issues:
+    types: [opened, deleted]
+
+permissions: {}
+
+concurrency:
+  group: atualizar
+
+jobs:
+  atualizar:
+    # o texto da issue nunca vai para o shell; o Python só lê o usuário e a data
+    if: github.event_name != 'issues' || github.event.action == 'deleted' || startsWith(github.event.issue.title, 'Log de acessos')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Baixar a saída anterior
+        run: |
+          git fetch --depth=1 origin output
+          git worktree add ../saida FETCH_HEAD
+      - name: Atualizar os desenhos
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FECHAR: "1"
+        run: python3 arte/atualizar.py ../saida
+      - name: Publicar no ramo output
+        run: |
+          cd ../saida
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Atualiza visitas, acessos e números"
+          git push origin HEAD:output
