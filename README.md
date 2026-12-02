@@ -1,91 +1,28 @@
-<div align="center">
+<img src="arte/caixa.svg" width="100%" alt="Gui Tiburcio, futuro engenheiro de computação. Uma caixa de pizza com quatro sabores marcados a caneta: Pizza, Roots, Site da Escala e Prospecção. Cada um aparece como uma fatia na cor do projeto." />
 
-<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=30&duration=3500&pause=1200&color=2F6BFF&center=true&vCenter=true&multiline=true&repeat=true&width=900&height=110&lines=Oi%2C+eu+sou+o+Gui+%F0%9F%8D%95;Futuro+engenheiro+de+computa%C3%A7%C3%A3o" width="100%" alt="Texto animado: Oi, eu sou o Gui. Futuro engenheiro de computação." />
+Moro em Cuiabá, trabalho na Mundel Tecnologia e gosto de arrancar sorrisos de quem está por perto. No código, faço programas para Windows em C# e .NET, e sites e sistemas em HTML, CSS e JavaScript.
 
-<br />
+## Os sabores
 
-<samp>ENGENHARIA DE COMPUTAÇÃO &nbsp; / &nbsp; WINDOWS · .NET &nbsp; / &nbsp; SEGURANÇA DESDE O PROJETO</samp>
+<a href="https://github.com/GuiTiburcio/Pizza"><img src="arte/pizza.svg" width="100%" alt="Pizza: conversor de arquivos para Windows. Segure Ctrl, arraste e solte no formato. Código aberto, em prévia." /></a>
 
-<br /><br />
+A conversão acontece no próprio computador e o arquivo original fica como estava. [Abrir o repositório do Pizza](https://github.com/GuiTiburcio/Pizza)
 
-<a href="https://github.com/GuiTiburcio/Pizza">
-  <img src="https://raw.githubusercontent.com/GuiTiburcio/Pizza/main/docs/3-design/imagens/pizza-capa.svg" width="640" alt="Capa animada do Pizza: o menu circular abre sobre uma foto e a fatia WEBP converte o arquivo" />
-</a>
+<img src="arte/roots.svg" width="100%" alt="Roots: mostra a saúde do computador e explica o que fazer, até para quem é leigo. Código fechado." />
 
-<br /><br />
+Programa para Windows, com uma prévia para Linux. Lê sensores, discos e memória, dá uma nota para o computador e mostra o que resolver primeiro.
 
-<samp>Gosto de arrancar sorrisos ao redor e de programas que fazem uma coisa só, bem feita.<br />Cuiabá-MT · Mundel Tecnologia</samp>
+<img src="arte/escala.svg" width="100%" alt="Site da Escala: página da Escala, agência de marketing, com animações feitas em GSAP. Código fechado." />
 
-<br /><br />
+Apresenta os serviços, o time e os planos da agência. Feito em HTML, CSS e JavaScript, sem framework.
 
-✦ &nbsp; **com o que eu construo** &nbsp; ✦
+<img src="arte/prospeccao.svg" width="100%" alt="Prospecção: sistema da Escala para acompanhar leads, mensagens prontas e eventos da região. Código fechado." />
 
-<br />
+Reúne o funil de empresas, os próximos passos de cada contato e a agenda de eventos de Rondonópolis e região.
 
-<img src="https://img.shields.io/badge/C%23-2F6BFF?style=flat-square&logo=dotnet&logoColor=white" alt="C#" />
-<img src="https://img.shields.io/badge/.NET_10-1A2140?style=flat-square&logo=dotnet&logoColor=white" alt=".NET 10" />
-<img src="https://img.shields.io/badge/NativeAOT-2F6BFF?style=flat-square" alt="NativeAOT" />
-<img src="https://img.shields.io/badge/Windows-1A2140?style=flat-square&logo=windows&logoColor=white" alt="Windows" />
-<img src="https://img.shields.io/badge/PowerShell-2F6BFF?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell" />
-<img src="https://img.shields.io/badge/GitHub_Actions-1A2140?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-<img src="https://img.shields.io/badge/Git-2F6BFF?style=flat-square&logo=git&logoColor=white" alt="Git" />
-
-<br /><br />
-
-✦ &nbsp; **atividade no GitHub** &nbsp; ✦
-
-<br />
-
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=GuiTiburcio&show_icons=true&count_private=true&include_all_commits=true&locale=pt-br&hide_border=true&border_radius=14&bg_color=0F1320&title_color=2F6BFF&icon_color=2F6BFF&text_color=EEF1F8&cache_seconds=21600" alt="Estatísticas do GitHub do Gui" />
-<img height="165" src="https://streak-stats.demolab.com?user=GuiTiburcio&locale=pt_BR&hide_border=true&border_radius=14&background=0F1320&stroke=1A2140&ring=2F6BFF&fire=2F6BFF&currStreakNum=EEF1F8&currStreakLabel=2F6BFF&sideNums=EEF1F8&sideLabels=C9CEEA&dates=8A93B0" alt="Sequência de dias com contribuições" />
-
-<br /><br />
-
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=GuiTiburcio&custom_title=Contribui%C3%A7%C3%B5es%20nos%20%C3%BAltimos%2031%20dias&hide_border=true&radius=14&bg_color=0F1320&color=EEF1F8&title_color=2F6BFF&line=2F6BFF&point=FFFFFF&area=true&area_color=2F6BFF" alt="Gráfico de contribuições dos últimos 31 dias" />
-
-<br /><br />
+## Saindo do forno
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GuiTiburcio/GuiTiburcio/output/cobrinha-escuro.svg" />
-  <img width="100%" src="https://raw.githubusercontent.com/GuiTiburcio/GuiTiburcio/output/cobrinha-claro.svg" alt="Animação de uma cobrinha comendo os quadrados do gráfico de contribuições do Gui" />
+  <img width="100%" src="https://raw.githubusercontent.com/GuiTiburcio/GuiTiburcio/output/cobrinha-claro.svg" alt="Cobrinha comendo os quadrados do gráfico de contribuições do Gui no último ano" />
 </picture>
-
-<br /><br />
-
-✦ &nbsp; **projeto em destaque** &nbsp; ✦
-
-</div>
-
-<table align="center">
-  <tr>
-    <td>
-      <b>🍕 <a href="https://github.com/GuiTiburcio/Pizza">Pizza</a></b><br />
-      Conversor de arquivos para Windows com menu circular.<br />
-      <samp>Ctrl + arrastar · solte onde estiver · clique no formato</samp><br /><br />
-      Processamento local, original preservado e conversor isolado do Windows.<br />
-      Em <b>prévia de desenvolvimento</b>: o código, os testes e os PRs contam a evolução.
-    </td>
-  </tr>
-</table>
-
-<div align="center">
-
-<br />
-
-<a href="https://github.com/GuiTiburcio/Pizza">
-  <img src="https://img.shields.io/badge/Ver_o_Pizza-2F6BFF?style=for-the-badge&logo=github&logoColor=white" alt="Ver o repositório do Pizza" />
-</a>
-<!-- Contatos: troque os endereços abaixo pelos seus e apague os comentários.
-<a href="https://www.linkedin.com/in/SEU-USUARIO/">
-  <img src="https://img.shields.io/badge/LinkedIn-1A2140?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn do Gui" />
-</a>
-<a href="https://www.instagram.com/SEU-USUARIO/">
-  <img src="https://img.shields.io/badge/Instagram-1A2140?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram do Gui" />
-</a>
--->
-
-<br /><br />
-
-<samp>☾ &nbsp; afinal, tudo acaba em pizza &nbsp; ☆</samp>
-
-</div>
