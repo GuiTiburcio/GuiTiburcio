@@ -32,6 +32,26 @@
 
 <br /><br />
 
+✦ &nbsp; **atividade no GitHub** &nbsp; ✦
+
+<br />
+
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=GuiTiburcio&show_icons=true&count_private=true&include_all_commits=true&locale=pt-br&hide_border=true&border_radius=14&bg_color=0F1320&title_color=2F6BFF&icon_color=2F6BFF&text_color=EEF1F8&cache_seconds=21600" alt="Estatísticas do GitHub do Gui" />
+<img height="165" src="https://streak-stats.demolab.com?user=GuiTiburcio&locale=pt_BR&hide_border=true&border_radius=14&background=0F1320&stroke=1A2140&ring=2F6BFF&fire=2F6BFF&currStreakNum=EEF1F8&currStreakLabel=2F6BFF&sideNums=EEF1F8&sideLabels=C9CEEA&dates=8A93B0" alt="Sequência de dias com contribuições" />
+
+<br /><br />
+
+<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=GuiTiburcio&custom_title=Contribui%C3%A7%C3%B5es%20nos%20%C3%BAltimos%2031%20dias&hide_border=true&radius=14&bg_color=0F1320&color=EEF1F8&title_color=2F6BFF&line=2F6BFF&point=FFFFFF&area=true&area_color=2F6BFF" alt="Gráfico de contribuições dos últimos 31 dias" />
+
+<br /><br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/GuiTiburcio/GuiTiburcio/output/cobrinha-escuro.svg" />
+  <img width="100%" src="https://raw.githubusercontent.com/GuiTiburcio/GuiTiburcio/output/cobrinha-claro.svg" alt="Animação de uma cobrinha comendo os quadrados do gráfico de contribuições do Gui" />
+</picture>
+
+<br /><br />
+
 ✦ &nbsp; **projeto em destaque** &nbsp; ✦
 
 </div>
