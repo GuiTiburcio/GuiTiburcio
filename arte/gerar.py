@@ -2,7 +2,7 @@
 
 Uso, no Windows com PowerShell 7:  python arte/gerar.py
 Os textos viram traço para aparecerem iguais em qualquer computador.
-Para mudar o conteúdo, edite QUEM, BIO, CAMADAS, PROJETOS e FIM e rode de novo.
+Para mudar o conteúdo, edite LEMA, QUEM, BIO, CAMADAS, PROJETOS e FIM e rode de novo.
 As visitas, o log de acessos e os números do Pizza entram depois, por atualizar.py.
 """
 import json
@@ -17,10 +17,11 @@ FORTE, LEVE = "Segoe UI Variable Display Semib", "Segoe UI Variable Text"
 TEMAS = {"escuro": dict(tinta="#F0F6FC", apoio="#9DA7B3", fio="#F0883E", branco="#FFF1E5", fundo="#0D1117", placa="#161B22", borda="#3D444D"),
          "claro": dict(tinta="#1F2328", apoio="#59636E", fio="#C4560B", branco="#FFFFFF", fundo="#FFFFFF", placa="#F6F8FA", borda="#D1D9E0")}
 
-QUEM = "Do outro lado do cabo"
-BIO = ["Tem o Gui, de Cuiabá. Caiu a internet? É comigo, lá na",
-       "Mundel Tecnologia. Faltou um programa? Eu faço.",
-       "E se você der risada no meio do chamado, melhor ainda."]
+LEMA = "Problema que se repete é um programa querendo nascer."
+QUEM = "Do outro lado da tecnologia"
+BIO = ["Tem o Gui, de Cuiabá. Cuido de infraestrutura e redes,",
+       "desenvolvo software e transformo gargalo em automação.",
+       "Se você der risada no meio da conversa, melhor ainda."]
 
 CAMADAS = [
     ("Rede", ["MikroTik, UniFi, VLAN, WireGuard,", "firewall, failover e telefonia IP"]),
@@ -216,8 +217,8 @@ def caminho(t):
                 f'<path stroke="{t["fio"]}" stroke-width="3" d="{pinos}"/><path d="M{X - 12} 78v-24h24v24"/></g>')
     pulso = f'<path class="p" style="--d:{tempo}s;--i:.2s" pathLength="100" d="M{X} {topo}V{h}" fill="none" stroke="{t["tinta"]}" stroke-width="9" stroke-linecap="round"/>'
     titulo = (texto("Do cabo", 144, 116, 138, t["tinta"], FORTE) + texto("ao", 144, 254, 138, t["tinta"], FORTE)
-              + embaralhar("ao ", "clique", 144, 254, 138, t) + texto("Problema que se repete vira programa.", 150, 340, 37, t["apoio"]))
-    rotulo = ("Do cabo ao clique. Problema que se repete vira programa. " + QUEM + ": " + " ".join(BIO) + " "
+              + embaralhar("ao ", "clique", 144, 254, 138, t) + texto(LEMA, 150, 338, 31, t["apoio"]))
+    rotulo = ("Do cabo ao clique. " + LEMA + " " + QUEM + ": " + " ".join(BIO) + " "
               + " ".join(f"{n}: {' '.join(i)}." for n, i in CAMADAS) + " " + " ".join(f"{n}, {s}: {q}" for n, q, s, _ in PROJETOS))
     return h, svg(h, rotulo, desenho + conector + titulo + "".join(partes) + pulso)
 
