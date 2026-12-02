@@ -67,8 +67,9 @@ def registros():
 def pizza():
     _, cab = api(f"repos/{PIZZA}/commits?per_page=1")
     ultima = re.search(r'[?&]page=(\d+)>; rel="last"', cab.get("Link", ""))
-    prs, _ = api(f"search/issues?q=repo:{PIZZA}+is:pr+is:merged&per_page=1")
-    return {"commits": int(ultima[1]) if ultima else 1, "prs": prs["total_count"],
+    # a busca do GitHub devolve 0 para outro repositório com a credencial da rotina; a lista não
+    prs = sum(1 for p in paginas(f"repos/{PIZZA}/pulls?state=closed") if p["merged_at"])
+    return {"commits": int(ultima[1]) if ultima else 1, "prs": prs,
             "downloads": sum(a["download_count"] for r in paginas(f"repos/{PIZZA}/releases") for a in r["assets"])}
 
 
